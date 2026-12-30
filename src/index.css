@@ -1,0 +1,458 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Himalayan Pine · Warm Parchment · Terracotta Clay ── */
+  --color-pine: #15372e;
+  --color-pine-deep: #0d241e;
+  --color-pine-mid: #1e4a3f;
+  --color-paper: #f7f3eb;
+  --color-paper-soft: #fbfaf6;
+  --color-sand: #ebe3d3;
+  --color-sand-deep: #ddd2bc;
+  --color-sage: #d8e1cf;
+  --color-clay: #b84a2b;
+  --color-coral: #e06844;
+  --color-peach: #f4b89c;
+  --color-amber: #e5a846;
+  --color-muted: #56635b;
+  --color-line: rgba(21, 55, 46, 0.14);
+  --color-whatsapp: #1d6f4e;
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    background-color: var(--color-paper);
+    overflow-x: clip;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-pine);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  button,
+  a {
+    cursor: pointer;
+  }
+  img {
+    display: block;
+    max-width: 100%;
+  }
+  ::selection {
+    background: var(--color-coral);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-clay);
+    outline-offset: 3px;
+  }
+  main:focus {
+    outline: none;
+  }
+}
+
+/* ── Shell container ── */
+.shell {
+  width: min(1360px, calc(100% - clamp(1.75rem, 6vw, 5.5rem)));
+  margin-inline: auto;
+}
+
+.font-display-tight {
+  font-family: var(--font-display);
+  letter-spacing: -0.032em;
+  line-height: 0.96;
+  font-weight: 400;
+}
+
+.eyebrow-mono {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 300;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-pine-deep);
+  color: var(--color-paper-soft);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0.25rem;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ── Tactile film grain overlay (soft-light preserves true blacks & vibrant highlights) ── */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* ── Editorial Kodak Portra / Alpine Golden-Hour photo filter ── */
+.hero-photo-grade {
+  filter: brightness(0.96) contrast(1.14) saturate(1.15) sepia(0.08);
+  will-change: opacity, transform;
+}
+
+/* ── Smooth editorial title-card rise on slide change ── */
+@keyframes hero-title-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hero-title-rise {
+  animation: hero-title-rise 0.7s var(--ease-out-expo) both;
+}
+
+/* ── Auto-advancing chapter progress fill ── */
+@keyframes chapter-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.chapter-fill {
+  transform-origin: left;
+  animation: chapter-fill 7.5s linear both;
+}
+
+/* ── #1 Masked Baseline Rise (Hero headline only — inspired by Codrops hero.js) ── */
+.mask-rise-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+@keyframes mask-rise-up {
+  from {
+    transform: translateY(108%);
+    opacity: 0.01;
+  }
+  to {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+.mask-rise-inner {
+  display: inline-block;
+  animation: mask-rise-up 0.85s var(--ease-out-expo) both;
+}
+
+/* ── #2 Field Dispatch Cadence (#00 Manifesto — inspired by Codrops telegram.js) ── */
+.dispatch-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.6s var(--ease-out-expo),
+    transform 0.6s var(--ease-out-expo);
+}
+.reveal.is-in .dispatch-word {
+  opacity: 1;
+  transform: none;
+}
+.dispatch-anchor {
+  transition-delay: 0ms;
+}
+.dispatch-connect {
+  transition-delay: 140ms;
+}
+.dispatch-settle {
+  transition-delay: 280ms;
+}
+
+/* ── #4 Monospace Stamp Settle (Hero eyebrow & drawer coordinates) ── */
+@keyframes stamp-settle-in {
+  from {
+    opacity: 0;
+    letter-spacing: 0.28em;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.22em;
+  }
+}
+.stamp-settle {
+  animation: stamp-settle-in 0.75s var(--ease-out-expo) both;
+}
+
+/* ── #5 Italic Accent Lift & Hairline Draw (PageHero & SectionHeadings) ── */
+@keyframes hairline-draw-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.hairline-draw {
+  transform-origin: left;
+  animation: hairline-draw-in 0.65s var(--ease-out-expo) both;
+}
+.reveal .hairline-draw {
+  animation: none;
+  transform: scaleX(0);
+  transition: transform 0.65s var(--ease-out-expo);
+}
+.reveal.is-in .hairline-draw {
+  transform: scaleX(1);
+}
+
+@keyframes italic-lift-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-8px, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.italic-lift {
+  display: inline-block;
+  animation: italic-lift-in 0.78s var(--ease-out-expo) 90ms both;
+}
+.reveal .italic-lift {
+  animation: none;
+  opacity: 0;
+  transform: translate3d(-8px, 10px, 0);
+  transition:
+    opacity 0.75s var(--ease-out-expo) 110ms,
+    transform 0.75s var(--ease-out-expo) 110ms;
+}
+.reveal.is-in .italic-lift {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── #6 Ledger Index Fade (Live Compass & Package filter counts) ── */
+@keyframes ledger-tick-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.ledger-tick {
+  display: inline-block;
+  animation: ledger-tick-in 0.35s var(--ease-out-expo) both;
+}
+
+/* ── Frosted glass surface ── */
+.glass {
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+}
+
+/* ── Scroll reveal (IntersectionObserver + immediate viewport check + MutationObserver) ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s var(--ease-out-expo),
+    transform 0.55s var(--ease-out-expo);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Smooth grid-template-rows accordion ── */
+.accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.36s var(--ease-out-expo);
+}
+.accordion-body[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.accordion-body > div {
+  overflow: hidden;
+}
+
+/* ── Image zoom on hover ── */
+.zoom-frame img {
+  transition: transform 0.85s var(--ease-out-expo);
+}
+.zoom-frame:hover img {
+  transform: scale(1.055);
+}
+
+/* ── Marquee ribbon ── */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── Slow hero Ken Burns zoom ── */
+@keyframes hero-scale {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.hero-zoom {
+  animation: hero-scale 8s linear both;
+}
+
+/* ── Panel/page entrance ── */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: fade-up 0.45s var(--ease-out-expo) both;
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.slide-in-right {
+  animation: slide-in-right 0.45s var(--ease-out-expo) both;
+}
+
+/* ── Subtle live status pulse ── */
+@keyframes status-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(111, 208, 140, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(111, 208, 140, 0);
+  }
+}
+.status-pulse {
+  animation: status-pulse 2.4s ease-out infinite;
+}
+
+/* ── Custom hairline underline sweep ── */
+.link-sweep {
+  position: relative;
+  display: inline-block;
+}
+.link-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.32s var(--ease-out-expo);
+}
+.link-sweep:hover::after,
+.link-sweep[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* ── Range slider (Trip Builder nights selector) ── */
+input[type="range"].wander-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(247, 243, 235, 0.25);
+  outline: none;
+}
+input[type="range"].wander-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--color-amber);
+  border: 3px solid var(--color-pine-deep);
+  cursor: grab;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+input[type="range"].wander-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--color-amber);
+  border: 3px solid var(--color-pine-deep);
+  cursor: grab;
+}
+
+/* ── Reduced motion safety ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
